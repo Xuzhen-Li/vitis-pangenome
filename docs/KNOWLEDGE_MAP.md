@@ -2,9 +2,9 @@
 
 [中文](KNOWLEDGE_MAP.zh.md) · [Home page](../README.md)
 
-This page is the entry to the repository as a knowledge base on plant pangenomes. It explains the main ideas, lists the tools for each analysis step and gives one reference route. Grapevine (*Vitis*) is the worked example. Each entry points to the matching section of the methods catalogue on the [home page](../README.md), where every tool has its own line, paper and link.
+This page serves as the conceptual entry point to the repository as a plant pangenomics knowledge base. It outlines the core concepts, maps software tools to each stage of analysis, and traces a single reference workflow using grapevine (*Vitis*) as the worked example. Each entry links to the corresponding section of the methods catalogue on the [home page](../README.md), where individual tools are indexed with their primary publications and URLs.
 
-Every statement on this page that cites a paper was checked against that paper (title and abstract, or the full text for the two reproduced figures). The papers are listed under [Sources used on this page](#sources-used-on-this-page). Statements without a paper come from the catalogue pages of this repository and link to them.
+Every literature-backed statement on this page has been verified against the cited publication (title and abstract, or full text for the two reproduced figures), with all references compiled under [Sources used on this page](#sources-used-on-this-page). Statements without a literature citation are drawn from and linked directly to the repository catalogue pages.
 
 ## Contents
 
@@ -25,7 +25,7 @@ Every statement on this page that cites a paper was checked against that paper (
 | 3 | [Concepts on one graph](figures/guide/03_concepts_on_one_graph.png) | Haplotype paths, bubbles for SNP, PAV, copy number and inversion, and a core/dispensable gene table | Schematic made for this repository (toy data), CC BY 4.0 |
 | 4 | [Reference route](figures/guide/04_reference_route.png) | The steps of the [reference workflow](#reference-workflow) with catalogue sections and example scripts | Schematic made for this repository, CC BY 4.0 |
 
-Captions and the script that draws figures 3 and 4 are in [`figures/guide/`](figures/guide/README.md).
+Captions and the script that generates figures 3 and 4 are provided in [`figures/guide/`](figures/guide/README.md).
 
 ![Concepts on one graph](figures/guide/03_concepts_on_one_graph.png)
 
@@ -33,18 +33,15 @@ Captions and the script that draws figures 3 and 4 are in [`figures/guide/`](fig
 
 ### Pangenome, core and dispensable genes
 
-- A pangenome is the full set of sequence and genes found across many genomes of one species or genus, not just one reference. The term comes from bacteria: for *Streptococcus agalactiae*, the pan-genome was described as a core genome shared by all isolates plus a dispensable genome of partially shared and strain-specific genes (Tettelin et al. 2005).
-- In cultivated grapevine, a comparison of 15 varieties found 55,662 orthologous genes, of which 55.3% appear dispensable; the same paper reports that about 12.6% of genes it classed as core were classed as dispensable in another study (Pierre et al. 2026). Core and dispensable counts therefore depend on the gene models and the clustering method.
-- In this repository: gene-level presence and family copy number are in [catalogue section 7](../README.md#section-7). An existing figure from Pierre et al. 2026 shows core, soft-core, shell and cloud genes across 15 varieties: [`07_get_homologues_est_grape_w1600.jpg`](figures/catalog/07_get_homologues_est_grape_w1600.jpg).
+A pangenome encompasses the complete repertoire of sequences and genes across multiple genomes of a species or genus rather than a single reference assembly. The concept originated in bacterial genomics, where the pan-genome of *Streptococcus agalactiae* was partitioned into a core genome shared by all isolates and a dispensable genome comprising partially shared and strain-specific genes (Tettelin et al. 2005).
+
+In cultivated grapevine, a comparison of 15 varieties identified 55,662 orthologous genes, of which 55.3% appear dispensable; the same study noted that roughly 12.6% of genes it assigned to the core set had been classified as dispensable in an earlier analysis (Pierre et al. 2026). Core and dispensable counts are therefore sensitive to both gene annotation models and orthology clustering methods. Within this repository, gene-level presence and gene-family copy number are covered in [catalogue section 7](../README.md#section-7), accompanied by a figure from Pierre et al. 2026 illustrating core, soft-core, shell, and cloud genes across 15 varieties: [`07_get_homologues_est_grape_w1600.jpg`](figures/catalog/07_get_homologues_est_grape_w1600.jpg).
 
 ### Pangenome graphs
 
-- A pangenome graph stores many genomes in one structure. Shared sequence becomes shared nodes, differences form branches (bubbles), and each genome or haplotype is a path through the graph. Graph models support read alignment, variant calling, genotyping, visualisation and association studies (Eizenga et al. 2020).
-- A linear reference represents only one version of each locus, which affects read mapping and introduces bias. Variation graphs are bidirected sequence graphs that also hold large structural variants such as inversions and duplications; vg maps reads to them (Garrison et al. 2018).
-- A graph can keep the coordinates of the linear reference: minigraph was designed as a graph data model that represents multiple genomes while preserving the linear reference coordinate (Li et al. 2020).
-- Graphs are usually exchanged as GFA files; ODGI is a toolkit for variation graphs in GFA that detects complex regions, extracts loci, removes artefacts, validates and visualises graphs (Guarracino et al. 2022).
-- Builders differ in what they start from. PGGB builds the graph from all-to-all alignments, without a single reference and without excluding complex sequence (Garrison et al. 2024). Minigraph-Cactus builds it from whole-genome alignments of assemblies and keeps the graph usable by current mapping and genotyping tools (Hickey et al. 2023).
-- In this repository: graph builders are in [section 2](../README.md#section-2), and graph formats and toolkits in [section 8](../README.md#section-8).
+A pangenome graph encodes multiple genomes within a single unified data structure: shared sequence collapses into shared nodes, polymorphic regions form branching bubbles, and each genome or haplotype is represented as a path through the graph. Graph representations support read alignment, variant calling, genotyping, visualization, and association mapping (Eizenga et al. 2020). Because a linear reference captures only one allele at each locus, it distorts read mapping and introduces reference bias. Variation graphs address this by using bidirected sequence graphs capable of representing large structural variants such as inversions and duplications, with vg providing read mapping directly onto these structures (Garrison et al. 2018).
+
+Graphs can also retain linear reference coordinates; minigraph was designed specifically as a graph data model that represents multiple genomes while preserving the linear reference coordinate system (Li et al. 2020). In practice, pangenome graphs are typically exchanged in GFA format, and ODGI provides a dedicated toolkit for GFA variation graphs to detect complex regions, extract loci, remove artefacts, validate topology, and visualize graph structure (Guarracino et al. 2022). Construction strategies differ in their starting assumptions: PGGB builds reference-free graphs from all-to-all alignments without excluding complex sequence (Garrison et al. 2024), whereas Minigraph-Cactus constructs graphs from whole-genome assembly alignments while keeping the output compatible with existing mapping and genotyping tools (Hickey et al. 2023). In this repository, graph builders are catalogued in [section 2](../README.md#section-2), and graph formats and manipulation toolkits are listed in [section 8](../README.md#section-8).
 
 ![Pangenome graph models: de Bruijn graphs, sequence graphs and variant graphs, as directed acyclic graphs or bidirected graphs, and how a graph is built and laid out.](../figures/verified_20261224/SC01_du2025_fig1_pangenome_graph_models.jpg)
 
@@ -52,29 +49,27 @@ Captions and the script that draws figures 3 and 4 are in [`figures/guide/`](fig
 
 ### Presence/absence variation (PAV)
 
-- PAV is sequence that is present in some genomes and missing from others (figure 1, left panel). It is one class of structural variant (Della Coletta et al. 2021).
-- Keep two layers apart. **Sequence PAV** counts bases, nodes or windows on the graph; panacus computes the core genome and pangenome growth from a GFA graph (Parmigiani et al. 2024). **Gene PAV** asks whether gene models are present; pangene builds a gene graph from protein alignments and reports gene order, orientation and copy-number changes (Li et al. 2024).
-- In this repository: sequence PAV is [section 4a](../README.md#a-sequence-and-window-pav-growth-curves); gene PAV is [section 7](../README.md#section-7). The catalogue repeats that panacus growth curves are sequence-level, not gene PAV.
+Presence/absence variation (PAV) refers to genomic sequence present in some individuals and absent in others (figure 1, left panel) and constitutes one major class of structural variation (Della Coletta et al. 2021).
+
+Two analytical layers should be kept distinct. Sequence PAV quantifies bases, nodes, or genomic windows directly on the graph; panacus, for instance, computes core genome size and pangenome growth curves from a GFA graph (Parmigiani et al. 2024). Gene PAV evaluates whether annotated gene models are present; pangene builds a gene graph from protein alignments and reports gene order, orientation, and copy-number changes (Li et al. 2024). In this repository, sequence PAV is covered in [section 4a](../README.md#a-sequence-and-window-pav-growth-curves) and gene PAV in [section 7](../README.md#section-7), where the catalogue notes explicitly that panacus growth curves measure sequence-level rather than gene-level PAV.
 
 ### Structural variants (SV)
 
-- Structural variants include presence/absence variation, copy-number variation and chromosomal rearrangements such as inversions and translocations (figure 1; Della Coletta et al. 2021).
-- Rearrangements matter beyond detection: SyRI separates syntenic from rearranged regions because rearranged regions are inherited differently (Goel et al. 2019).
-- How calls are merged changes the result: Truvari showed that over-merging of SVs by other approaches can inflate allele frequency by up to 2.2-fold (English et al. 2022).
-- In this repository: SV and TE insertion callers are in [section 4b](../README.md#b-structural-variants-and-te-insertions); synteny and alignment in [section 6](../README.md#section-6).
+Structural variants encompass presence/absence variation, copy-number variation, and chromosomal rearrangements such as inversions and translocations (figure 1; Della Coletta et al. 2021). Rearrangements carry evolutionary consequences beyond simple detection: SyRI partitions assemblies into syntenic and rearranged regions because rearranged segments follow distinct inheritance patterns (Goel et al. 2019).
+
+Variant merging strategy also materially affects population estimates, as Truvari demonstrated that over-merging structural variants in alternative pipelines can inflate allele frequencies by up to 2.2-fold (English et al. 2022). In this repository, SV and transposable element insertion callers are indexed in [section 4b](../README.md#b-structural-variants-and-te-insertions), while whole-genome synteny and alignment tools are in [section 6](../README.md#section-6).
 
 ### Dosage and copy-number variation (CNV)
 
-- Copy-number variation is a segment or gene present in different numbers of copies between genomes (figure 1, middle panel; Della Coletta et al. 2021). Dosage is the number of copies of an allele that one individual carries.
-- Grapevine is a strong case: in the highly heterozygous Chardonnay genome, one in seven genes is hemizygous based on SVs, and SVs accrue as recessive heterozygotes in clonally propagated lineages (Zhou et al. 2019). A diploid presence/absence code can therefore mean one copy, not two.
-- Two routes: from assemblies, pangene reports gene copy-number changes as gene-graph paths (Li et al. 2024); from short reads, read-depth callers such as CNVnator discover and genotype CNVs, but CNVnator misses CNVs created by retrotransposable elements (Abyzov et al. 2011).
-- In this repository: read-depth CNV and family copy number are in [section 7](../README.md#section-7). The [Notes](../README.md#notes) on the home page state that there is no separate dosage method here yet; Varigraph in [section 5](../README.md#section-5) is listed as a genotyper that can estimate allele dosage in polyploids.
+Copy-number variation occurs when a genomic segment or gene is present in differing copy numbers across genomes (figure 1, middle panel; Della Coletta et al. 2021), whereas dosage denotes the number of allele copies carried by a single individual. Grapevine illustrates the practical importance of this distinction: in the highly heterozygous Chardonnay genome, one in seven genes is hemizygous due to structural variants, and SVs accumulate as recessive heterozygotes in clonally propagated lineages (Zhou et al. 2019). A binary diploid presence/absence call can therefore mask a single-copy hemizygous state.
+
+Two complementary detection routes exist. From whole-genome assemblies, pangene reports gene copy-number changes as paths through a gene graph (Li et al. 2024). From short-read data, read-depth callers such as CNVnator discover and genotype CNVs, although CNVnator fails to detect CNVs generated by retrotransposable elements (Abyzov et al. 2011). In this repository, read-depth CNV and gene-family copy number tools are listed in [section 7](../README.md#section-7). As noted in the [Notes](../README.md#notes) on the home page, no standalone dosage workflow is currently included, though Varigraph in [section 5](../README.md#section-5) is listed as a genotyper capable of estimating allele dosage in polyploids.
 
 ### Reference bias
 
-- Mapping reads to a single reference genome introduces reference bias, and short reads make repetitive regions hard to type (Ebler et al. 2022). Reads from sequence that the reference lacks have nowhere to map (figure 2A; figure 3).
-- Graph mappers such as Giraffe were built to map reads in polymorphic regions with SNPs and structural variants (Sirén et al. 2021). Because graph genotypers type only sites already in the graph ([section 5](../README.md#section-5)), it follows that a graph can remove this bias only for variation that its haplotypes contain.
-- In this repository: mapping and genotyping are in [section 5](../README.md#section-5).
+Aligning sequencing reads to a single linear reference introduces reference bias, and short reads remain difficult to genotype accurately across repetitive regions (Ebler et al. 2022). Reads originating from non-reference sequence have no valid target coordinates on a single linear assembly (figure 2A; figure 3).
+
+Graph-aware mappers such as Giraffe were developed to align reads accurately across polymorphic loci harboring both SNPs and structural variants (Sirén et al. 2021). Because graph genotypers type only alleles already encoded in the graph ([section 5](../README.md#section-5)), a pangenome graph eliminates reference bias only for variation represented among its constituent haplotypes. Mapping and genotyping tools are catalogued in [section 5](../README.md#section-5).
 
 ![Reference bias in mango: coverage, SNP and other variation landscapes change when the same reads are called against different linear references or the pangenome. Mango data.](../figures/verified_20261224/TL07_ahmad2025_fig2_reference_bias_mango.jpg)
 
@@ -82,10 +77,9 @@ Captions and the script that draws figures 3 and 4 are in [`figures/guide/`](fig
 
 ### Graph reference versus linear reference
 
-- A linear reference gives one simple coordinate system; a graph relates several sequences and coordinate systems at once. Whether graphs will replace linear references is still open (Eizenga et al. 2020).
-- Practical gains are reported for association studies. With the Grapepan v1.0 graph, adding SVs to GWAS raised estimated heritability by 22.78% on average, and 12 of 29 traits had significant SV contributions (Liu et al. 2024). In cultivated grapevine, GWAS for three traits on a pangenome graph found 32 loci that were not detected with the PN40024 genome as the reference, 20 of them newly reported (Pierre et al. 2026). Figure 2 shows the idea.
-- Graph genotypers (vg Giraffe with vg call, and PanGenie) type sites already in the graph; they do not add new alleles. Linear callers remain the baseline for SNPs that are not in the graph. Both points are stated in [section 5](../README.md#section-5).
-- Different graph builders give different graphs. A framework that compared Minigraph, PGGB and Minigraph-Cactus on sorghum used completeness, duplication and SV-fidelity metrics (Kopalli et al. 2025).
+A linear reference offers a single, straightforward coordinate system, whereas a pangenome graph relates multiple sequences and coordinate systems simultaneously; whether graphs will fully replace linear references remains an open question (Eizenga et al. 2020). Nevertheless, empirical gains in association mapping are well documented. Using the Grapepan v1.0 graph, incorporating SVs into GWAS increased estimated heritability by 22.78% on average, with 12 of 29 traits showing significant SV contributions (Liu et al. 2024). In cultivated grapevine, graph-based GWAS across three traits identified 32 loci missed when using the linear PN40024 reference, 20 of which were newly reported (Pierre et al. 2026), illustrating the principle shown in figure 2.
+
+In practice, graph and linear workflows remain complementary. Graph genotypers such as vg Giraffe paired with vg call, or PanGenie, genotype sites already present in the graph without discovering novel alleles, so linear callers remain the baseline for SNPs absent from the graph ([section 5](../README.md#section-5)). Moreover, graph topology depends on the construction algorithm: a comparative evaluation of Minigraph, PGGB, and Minigraph-Cactus in sorghum assessed these differences using completeness, duplication, and SV-fidelity metrics (Kopalli et al. 2025).
 
 ## Tools by analysis step
 
@@ -103,41 +97,38 @@ Main tools only; every step lists more alternatives, with notes on when to pick 
 | 6. Visualisation | How do I show a locus or a whole chromosome? | odgi viz for chromosome overviews; BandageNG for single loci; SequenceTubeMap for vg graphs (Beyer et al. 2019) | [section 9](../README.md#section-9) |
 | 7. Traits | Do graph variants explain traits or expression? | GWAS and eQTL tools on graph genotypes | [section 10](../README.md#section-10) |
 
-The data each scenario needs (minimum and recommended inputs) are in [Data needed alongside the pangenome](../README.md#data-needs).
+Minimum and recommended input datasets for each analysis scenario are detailed in [Data needed alongside the pangenome](../README.md#data-needs).
 
 ## Reference workflow
 
 ![Reference route](figures/guide/04_reference_route.png)
 
-One route in nine steps (figure 4), matching the example scripts in [`pipeline/`](../pipeline/00_overview.md). The scripts are short reference code that shows each step; they are not a maintained package.
+The nine-step route below (figure 4) corresponds to the example scripts in [`pipeline/`](../pipeline/00_overview.md), which serve as concise reference implementations rather than a maintained software package.
 
-1. **Phased assemblies** ([section 1](../README.md#section-1)). Grapevine cultivars are highly heterozygous clones, so the catalogue treats two phased haplotypes per accession as the natural graph input. Rename sequences to PanSN names and check divergence (scripts `01`–`03`).
-2. **Assembly QC** ([section 3](../README.md#section-3)). Check accuracy, completeness and telomeres for every haplotype before it enters the graph.
-3. **Build the graph** ([section 2](../README.md#section-2)). Per chromosome: PGGB for discovery (script `04`, starting from `-p 85 -s 10k`, the setting of the North American *Vitis* pangenome; Cochetel et al. 2023) or Minigraph-Cactus when the cohort will be mapped with Giraffe (script `12`); minigraph for a light backbone (script `13`). Keeping both graphs is described in [`DUAL_GRAPH.md`](DUAL_GRAPH.md).
-4. **Graph QC** ([section 3](../README.md#section-3)). odgi and panacus before any calling (script `16`).
-5. **Variants from the graph** ([section 4](../README.md#section-4)). vg deconstruct and VCF post-processing (scripts `05`, `07`, `09`), sequence PAV and growth (script `06`), and an assembly-based SV check with SyRI (script `10`).
-6. **Genotype a cohort** ([section 5](../README.md#section-5)). vg Giraffe with vg call (script `14`) or PanGenie (script `15`). Check sample identity first and keep one sample per clone.
-7. **Optional: gene PAV and copy number** ([section 7](../README.md#section-7)), using gene models from [gene-structure-annotation](https://github.com/Xuzhen-Li/gene-structure-annotation).
-8. **Visualise** ([section 9](../README.md#section-9)).
-9. **Optional: link to traits** ([section 10](../README.md#section-10)).
+1. Phased assemblies ([section 1](../README.md#section-1)). Because grapevine cultivars are highly heterozygous clones, the catalogue treats two phased haplotypes per accession as the standard graph input. Standardize sequence headers to PanSN naming and assess pairwise divergence (scripts `01`–`03`).
+2. Assembly QC ([section 3](../README.md#section-3)). Verify base accuracy, gene-space completeness, and telomere representation for every haplotype prior to graph construction.
+3. Build the graph ([section 2](../README.md#section-2)). Construct chromosome-level graphs with PGGB for variant discovery (script `04`, starting from `-p 85 -s 10k`, the parameter set used for the North American *Vitis* pangenome; Cochetel et al. 2023), Minigraph-Cactus when mapping a cohort with Giraffe (script `12`), or minigraph for a lightweight SV backbone (script `13`). Maintaining both discovery and mapping graphs is detailed in [`DUAL_GRAPH.md`](DUAL_GRAPH.md).
+4. Graph QC ([section 3](../README.md#section-3)). Validate graph topology and inspect growth statistics with odgi and panacus before variant calling (script `16`).
+5. Variants from the graph ([section 4](../README.md#section-4)). Extract variants via vg deconstruct followed by VCF post-processing (scripts `05`, `07`, `09`), quantify sequence PAV and pangenome growth (script `06`), and cross-check assembly-level structural variants with SyRI (script `10`).
+6. Genotype a cohort ([section 5](../README.md#section-5)). Genotype resequencing cohorts using vg Giraffe with vg call (script `14`) or PanGenie (script `15`), after confirming sample identities and retaining one representative per clonal lineage.
+7. Optional gene PAV and copy number ([section 7](../README.md#section-7)). Quantify gene presence/absence and copy-number variation using gene models generated with [gene-structure-annotation](https://github.com/Xuzhen-Li/gene-structure-annotation).
+8. Visualise ([section 9](../README.md#section-9)). Inspect chromosome-scale topology and focal variant loci.
+9. Optional trait association ([section 10](../README.md#section-10)). Test graph-derived genotypes for phenotypic and expression associations.
 
-A chart with the tool choices and decision points at each step is in [`CATALOG.md`](CATALOG.md#workflow-2026-11-14).
+A decision chart summarizing tool choices and branch points at each stage is provided in [`CATALOG.md`](CATALOG.md#workflow-2026-11-14).
 
 ## Grapevine as the worked example
 
-- **Grapepan v1.0**: a graph from 18 phased telomere-to-telomere assemblies and 11 published assemblies, with 236,449 SVs from resequencing of 466 cultivars and 148 QTL for 29 traits (Liu et al. 2024).
-- ***Vitis* super-pangenome**: haplotype-resolved genomes of 72 accessions (25 wild, 47 cultivated); European cultivars carry a smaller repertoire of TIR-NBARC-LRR resistance genes, and SV-eQTL analysis linked over 63 SVs to downy mildew resistance (Guo et al. 2025).
-- **Structural variants in domestication**: SVs are under strong purifying selection, especially inversions and translocations, and define outlier regions between wild and cultivated grapevine, including the sex-determination region and the berry colour locus (Zhou et al. 2019).
-- **North American wild grapes**: nine wild species assembled, phased and joined in a reference-unbiased super-pangenome built from pairwise whole-genome alignments (Cochetel et al. 2023).
-- **Cultivated grapevine (15 varieties)**: high collinearity, extensive dispensable gene content and graph-based GWAS (Pierre et al. 2026).
-- More grape graphs, reference assemblies and public panels are in [section 12](../README.md#section-12); questions not yet tried on *Vitis* are in [section 14](../README.md#section-14).
+Recent *Vitis* studies illustrate how pangenome graphs operate across cultivated varieties and wild relatives. Grapepan v1.0 integrates 18 phased telomere-to-telomere assemblies with 11 published assemblies, genotyping 236,449 SVs across 466 resequenced cultivars and identifying 148 QTL for 29 traits (Liu et al. 2024). At the genus scale, the *Vitis* super-pangenome combines haplotype-resolved genomes of 72 accessions (25 wild and 47 cultivated), revealing a contracted repertoire of TIR-NBARC-LRR resistance genes in European cultivars and linking over 63 SVs to downy mildew resistance through SV-eQTL analysis (Guo et al. 2025).
+
+Population-genetic analyses of domestication further show that grapevine SVs experience strong purifying selection, particularly inversions and translocations, and define genomic outlier regions distinguishing wild from cultivated accessions, including the sex-determination region and the berry colour locus (Zhou et al. 2019). Complementing cultivated panels, nine North American wild grape species have been assembled, phased, and integrated into a reference-unbiased super-pangenome built from pairwise whole-genome alignments (Cochetel et al. 2023), while a 15-variety cultivated grapevine pangenome confirmed high collinearity alongside extensive dispensable gene content and demonstrated graph-based GWAS (Pierre et al. 2026). Additional grapevine graphs, reference assemblies, and public panels are listed in [section 12](../README.md#section-12), and open research questions not yet tested in *Vitis* are collected in [section 14](../README.md#section-14).
 
 ## Where else to look
 
-- Full methods catalogue: [home page](../README.md#contents) ([中文](../README.zh.md#目录)) and the detailed files listed under [Detailed catalog files](../README.md#detailed-catalog-files).
-- Figures reproduced from papers, with credits: [Figure credits](../README.md#figure-credits).
-- Related repositories: TE libraries in [TE-Lib](https://github.com/Xuzhen-Li/TE-Lib); gene models in [gene-structure-annotation](https://github.com/Xuzhen-Li/gene-structure-annotation); gene names, GO and KEGG in [gene-function-annotation](https://github.com/Xuzhen-Li/gene-function-annotation).
-- Licences: [`LICENSE`](../LICENSE) and [`NOTICE.md`](../NOTICE.md).
+- The complete methods catalogue is on the [home page](../README.md#contents) ([中文](../README.zh.md#目录)), with topic-specific files indexed under [Detailed catalog files](../README.md#detailed-catalog-files).
+- Reproduced figures and attribution details are listed in [Figure credits](../README.md#figure-credits).
+- Companion repositories cover transposable element libraries in [TE-Lib](https://github.com/Xuzhen-Li/TE-Lib), gene models in [gene-structure-annotation](https://github.com/Xuzhen-Li/gene-structure-annotation), and functional annotation (gene names, GO, and KEGG) in [gene-function-annotation](https://github.com/Xuzhen-Li/gene-function-annotation).
+- Licensing terms are documented in [`LICENSE`](../LICENSE) and [`NOTICE.md`](../NOTICE.md).
 
 ## Sources used on this page
 
