@@ -46,6 +46,10 @@ Captions and the script that draws figures 3 and 4 are in [`figures/guide/`](fig
 - Builders differ in what they start from. PGGB builds the graph from all-to-all alignments, without a single reference and without excluding complex sequence (Garrison et al. 2024). Minigraph-Cactus builds it from whole-genome alignments of assemblies and keeps the graph usable by current mapping and genotyping tools (Hickey et al. 2023).
 - In this repository: graph builders are in [section 2](../README.md#section-2), and graph formats and toolkits in [section 8](../README.md#section-8).
 
+![Pangenome graph models: de Bruijn graphs, sequence graphs and variant graphs, as directed acyclic graphs or bidirected graphs, and how a graph is built and laid out.](../figures/verified_20261224/SC01_du2025_fig1_pangenome_graph_models.jpg)
+
+*Pangenome graph models: de Bruijn graphs, sequence graphs and variant graphs, as directed acyclic graphs or bidirected graphs, and how a graph is built and laid out.* Du ZZ, He JB, Jiao WB (2025). Plant graph-based pangenomics: techniques, applications, and challenges. aBIOTECH 6, Fig. 1. [doi:10.1007/s42994-025-00206-7](https://doi.org/10.1007/s42994-025-00206-7) (PMC12237840). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
 ### Presence/absence variation (PAV)
 
 - PAV is sequence that is present in some genomes and missing from others (figure 1, left panel). It is one class of structural variant (Della Coletta et al. 2021).
@@ -71,6 +75,10 @@ Captions and the script that draws figures 3 and 4 are in [`figures/guide/`](fig
 - Mapping reads to a single reference genome introduces reference bias, and short reads make repetitive regions hard to type (Ebler et al. 2022). Reads from sequence that the reference lacks have nowhere to map (figure 2A; figure 3).
 - Graph mappers such as Giraffe were built to map reads in polymorphic regions with SNPs and structural variants (Sirén et al. 2021). Because graph genotypers type only sites already in the graph ([section 5](../README.md#section-5)), it follows that a graph can remove this bias only for variation that its haplotypes contain.
 - In this repository: mapping and genotyping are in [section 5](../README.md#section-5).
+
+![Reference bias in mango: coverage, SNP and other variation landscapes change when the same reads are called against different linear references or the pangenome. Mango data.](../figures/verified_20261224/TL07_ahmad2025_fig2_reference_bias_mango.jpg)
+
+*Reference bias in mango: coverage, SNP and other variation landscapes change when the same reads are called against different linear references or the pangenome. Mango data.* Ahmad B, Su Y, Hao Y et al. (2025). Mango pangenome reveals dramatic impacts of reference bias on population genomic analyses. Horticulture Research 12, Figure 2. [doi:10.1093/hr/uhaf166](https://doi.org/10.1093/hr/uhaf166) (PMC12344551). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
 
 ### Graph reference versus linear reference
 

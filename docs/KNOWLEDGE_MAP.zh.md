@@ -46,6 +46,10 @@
 - 构图工具的出发点不同。PGGB 用全对全比对构图，不依赖单一参考，也不排除复杂序列（Garrison 等 2024）。Minigraph-Cactus 用组装之间的全基因组比对构图，构好的图可直接用于现有的比对和分型工具（Hickey 等 2023）。
 - 本仓库：构图工具见[第 2 节](../README.zh.md#section-2)，图谱格式和工具集见[第 8 节](../README.zh.md#section-8)。
 
+![泛基因组图的模型：de Bruijn 图、序列图与变异图，分别可构成有向无环图或双向图；以及图的构建与布局方式。](../figures/verified_20261224/SC01_du2025_fig1_pangenome_graph_models.jpg)
+
+*泛基因组图的模型：de Bruijn 图、序列图与变异图，分别可构成有向无环图或双向图；以及图的构建与布局方式。* Du ZZ, He JB, Jiao WB (2025). Plant graph-based pangenomics: techniques, applications, and challenges. aBIOTECH 6, Fig. 1. [doi:10.1007/s42994-025-00206-7](https://doi.org/10.1007/s42994-025-00206-7) (PMC12237840)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
 ### 存在/缺失变异（PAV）
 
 - PAV 指在一些基因组里有、在另一些里缺的序列（图 1 左栏），是结构变异的一类（Della Coletta 等 2021）。
@@ -71,6 +75,10 @@
 - 把 reads 比对到单一参考基因组会带来参考偏差，而短读长也让重复区难以分型（Ebler 等 2022）。来自参考里没有的序列的 reads 无处可比（图 2A；图 3）。
 - Giraffe 等图谱比对工具就是为在含 SNP 和结构变异的多态区域比对 reads 而设计的（Sirén 等 2021）。由于图谱分型工具只对图谱里已有的位点分型（[第 5 节](../README.zh.md#section-5)），可以推知：图谱只能消除它所含单倍型覆盖到的那部分偏差。
 - 本仓库：比对与分型见[第 5 节](../README.zh.md#section-5)。
+
+![芒果中的参考偏倚：同一批读段分别用不同线性参考或泛基因组做变异检出时，覆盖度、SNP 等变异的分布会改变。数据来自芒果。](../figures/verified_20261224/TL07_ahmad2025_fig2_reference_bias_mango.jpg)
+
+*芒果中的参考偏倚：同一批读段分别用不同线性参考或泛基因组做变异检出时，覆盖度、SNP 等变异的分布会改变。数据来自芒果。* Ahmad B, Su Y, Hao Y et al. (2025). Mango pangenome reveals dramatic impacts of reference bias on population genomic analyses. Horticulture Research 12, Figure 2. [doi:10.1093/hr/uhaf166](https://doi.org/10.1093/hr/uhaf166) (PMC12344551)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
 
 ### 图谱参考与线性参考
 

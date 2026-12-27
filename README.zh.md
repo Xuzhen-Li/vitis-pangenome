@@ -6,6 +6,10 @@
 
 本仓库是一个植物泛基因组知识库，内容包括泛基因组图谱、存在/缺失变异（PAV）、结构变异（SV）、拷贝数，以及在图谱上做基因分型。它讲清概念，按分析步骤列出软件及其论文，并给出一条参考流程。全程以葡萄（*Vitis*）为示例。[`pipeline/`](pipeline/00_overview.md) 里的脚本是演示各步骤的简短参考代码，不是持续维护的软件包。
 
+![澳大利亚维多利亚州莫宁顿半岛 Main Ridge Estate 葡萄园里成熟的黑比诺果穗。黑比诺（PN40024）是葡萄基因组学研究中一直沿用的参考品种。](figures/verified_20261224/PH01_pinot_noir_grapes_csiro.png)
+
+*澳大利亚维多利亚州莫宁顿半岛 Main Ridge Estate 葡萄园里成熟的黑比诺果穗。黑比诺（PN40024）是葡萄基因组学研究中一直沿用的参考品种。* 摄影：CSIRO。[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_1981_Pinot_Noir_grapes_at_the_Main_Ridge_Estate.jpg)。许可：[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)；由原始 MPO 文件转为 PNG（取第一幅图像），内容未改动。
+
 | 我想 | 去哪里 |
 |---|---|
 | 了解主要概念 | [知识地图：概念](docs/KNOWLEDGE_MAP.zh.md#概念) |
@@ -67,6 +71,10 @@
 
 用于图谱构建前的分相组装、去冗余和挂载到染色体的工具，如 hifiasm、Verkko 和 purge_dups。
 
+![15 个栽培葡萄品种与 PN40024 参考基因组的组装统计与共线性评估。](figures/verified_20261224/OA04_pierre2026_fig1_assembly_continuity_15_cultivars.png)
+
+*15 个栽培葡萄品种与 PN40024 参考基因组的组装统计与共线性评估。* Pierre P, Bacilieri R, This P et al. (2026). Pangenomic analyses in the cultivated grapevine confirm high genomic collinearity and extensive dispensable gene content likely involved in adaptation. G3: Genes, Genomes, Genetics 16, Fig. 1. [doi:10.1093/g3journal/jkag168](https://doi.org/10.1093/g3journal/jkag168) (PMC13535373)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；由 WebP 转为 PNG，内容未改动。
+
 **需要**：用于单倍型组装的长读长（HiFi 和/或 ONT）；只有必须把 contig 排到染色体上时，才加 Hi-C 或遗传/光学图。 [按情景看数据需求](#data-needs)
 
 **分组：**
@@ -103,6 +111,18 @@
 ## 2. 图谱构建
 
 用于构建和拆分泛基因组变异图谱与压缩 de Bruijn 图的方法及命名规范，包括 PGGB、Minigraph-Cactus 和 PanSN-spec。
+
+![构建植物超级泛基因组的三条路线：map-to-pan、全基因组比对与基于图的策略。](figures/verified_20261224/SC03_he2025_fig2_super_pangenome_pipelines.jpg)
+
+*构建植物超级泛基因组的三条路线：map-to-pan、全基因组比对与基于图的策略。* He W, Li X, Qian Q et al. (2025). The developments and prospects of plant super-pangenomes: demands, approaches, and applications. Plant Communications 6, Figure 2. [doi:10.1016/j.xplc.2024.101230](https://doi.org/10.1016/j.xplc.2024.101230) (PMC11897476)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
+![minigraph 的算法：用 minimizer 种子和链式比对把序列比对到图上，以及逐个比对组装、补入缺失序列的增量建图过程。](figures/verified_20261224/TL01_li2020_fig2_minigraph_mapping_construction.jpg)
+
+*minigraph 的算法：用 minimizer 种子和链式比对把序列比对到图上，以及逐个比对组装、补入缺失序列的增量建图过程。* Li H, Feng X, Chu C (2020). The design and construction of reference pangenome graphs with minigraph. Genome Biology 21, Fig. 2. [doi:10.1186/s13059-020-02168-z](https://doi.org/10.1186/s13059-020-02168-z) (PMC7568353)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
+![五种建图方法在规模递增的人类泛基因组上画出的 HLA-E 位点；同一位点的表示方式会随建图方法而变。数据来自人类。](figures/verified_20261224/TL04_andreace2023_fig2_hla_e_five_graph_methods.jpg)
+
+*五种建图方法在规模递增的人类泛基因组上画出的 HLA-E 位点；同一位点的表示方式会随建图方法而变。数据来自人类。* Andreace F, Lechat P, Dufresne Y et al. (2023). Comparing methods for constructing and representing human pangenome graphs. Genome Biology 24, Fig. 2. [doi:10.1186/s13059-023-03098-2](https://doi.org/10.1186/s13059-023-03098-2) (PMC10691155)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
 
 **需要**：按染色体命名（PanSN）的单倍型 FASTA。建图不需要群体读长。对已经分相的单倍型，先用 BUSCO Duplicated 和 Merqury 检查假重复，只在确有 haplotig 残留时才跑 purge_dups。 [按情景看数据需求](#data-needs)
 
@@ -151,6 +171,14 @@
 ## 3. 基因分型前的组装与图谱质控
 
 在下游基因分型前用于检查组装完整性、碱基准确度与图谱拓扑结构的评估工具和基准流程，如 Merqury、Inspector 和 Truvari。
+
+![用分阶段的杂种及其北美葡萄亲本物种评估图的灵敏度。](figures/verified_20261224/OA02_cochetel2023_fig3_graph_sensitivity_triploid_hybrids.jpg)
+
+*用分阶段的杂种及其北美葡萄亲本物种评估图的灵敏度。* Cochetel N, Minio A, Guarracino A et al. (2023). A super-pangenome of the North American wild grape species. Genome Biology 24, Fig. 3. [doi:10.1186/s13059-023-03133-2](https://doi.org/10.1186/s13059-023-03133-2) (PMC10729490)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
+![PG-SCUnK 对牛、人、雀和葡萄的公开泛基因组图给出的评分，用三元图表示共享、单拷贝与缺失 k-mer 的比例。](figures/verified_20261224/TL06_cumer2025_fig2_pgscunk_ternary_grapevine.jpg)
+
+*PG-SCUnK 对牛、人、雀和葡萄的公开泛基因组图给出的评分，用三元图表示共享、单拷贝与缺失 k-mer 的比例。* Cumer T, Milia S, Leonard AS et al. (2025). PG-SCUnK: measuring pangenome graph representativeness using single-copy and universal K-mers. BMC Bioinformatics 27, Fig. 2. [doi:10.1186/s12859-025-06355-2](https://doi.org/10.1186/s12859-025-06355-2) (PMC12859900)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
 
 **需要**：组装或图谱；核对 k-mer 或碱基准确度时，还要组装所用的读长。 [按情景看数据需求](#data-needs)
 
@@ -206,6 +234,14 @@
 ## 4. 变异发现：序列 PAV、结构变异和 TE 插入
 
 用于检测序列有无变异（PAV）、结构变异与 TE 插入多态性的检测工具及图谱拆解方法，如 panacus、vg deconstruct 和 GraffiTE。TE 库构建不在本仓库中（位于 `TE-Lib`）。
+
+![15 个栽培葡萄品种中泛 TE 家族的多样性、分布与组成。](figures/verified_20261224/OA05_pierre2026_fig3_pante_families_15_cultivars.png)
+
+*15 个栽培葡萄品种中泛 TE 家族的多样性、分布与组成。* Pierre P, Bacilieri R, This P et al. (2026). Pangenomic analyses in the cultivated grapevine confirm high genomic collinearity and extensive dispensable gene content likely involved in adaptation. G3: Genes, Genomes, Genetics 16, Fig. 3. [doi:10.1093/g3journal/jkag168](https://doi.org/10.1093/g3journal/jkag168) (PMC13535373)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；由 WebP 转为 PNG，内容未改动。
+
+![缺失、插入、倒位和串联重复在读段深度、读段对、断裂读段和从头组装四类检测方法中留下的信号。](figures/verified_20261224/SC05_tattini2015_sv_signatures_detection_methods.png)
+
+*缺失、插入、倒位和串联重复在读段深度、读段对、断裂读段和从头组装四类检测方法中留下的信号。* Lorenzo Tattini、Romina D'Aurizio、Alberto Magi，出自 Tattini et al. 2015, Frontiers in Bioengineering and Biotechnology, [doi:10.3389/fbioe.2015.00092](https://doi.org/10.3389/fbioe.2015.00092)。[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Signatures_of_SVs_in_various_detection_methods.jpg)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；由 JPG 转为 PNG，内容未改动。
 
 **需要**：做序列 PAV 和 SV 用图谱或组装；做 TE 插入多态还要 TE-Lib 中整理好的 TE 库。 [按情景看数据需求](#data-needs)
 
@@ -278,6 +314,10 @@
 
 短读长与长读长的图谱比对工具及群体基因分型工具，包括 vg Giraffe、vg call、PanGenie 和 GraphAligner。注意 Giraffe + vg call 与 PanGenie 仅对图谱中已有的位点进行基因分型，不会添加新的等位基因。
 
+![vg 的结构变异基因分型：根据 snarl 各条路径上的读段覆盖度判定基因型，图中以杂合插入和纯合缺失为例，并给出模拟结果。](figures/verified_20261224/TL02_hickey2020_fig1_vg_snarl_sv_genotyping.jpg)
+
+*vg 的结构变异基因分型：根据 snarl 各条路径上的读段覆盖度判定基因型，图中以杂合插入和纯合缺失为例，并给出模拟结果。* Hickey G, Heller D, Monlong J et al. (2020). Genotyping structural variants in pangenome graphs using the vg toolkit. Genome Biology 21, Fig. 1. [doi:10.1186/s13059-020-1941-7](https://doi.org/10.1186/s13059-020-1941-7) (PMC7017486)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
 **需要**：图谱加群体读长。Giraffe + vg call 只分型图中已有的位点（`vg augment` 可发现新变异，但非本仓库默认流程）。PanGenie 使用短读长 k-mer，需要已分相并拆成 bubble 的 VCF（如 Minigraph-Cactus 加 vcfbub），不能直接读 PGGB 的 GFA；长读长用 GraphAligner 或 minigraph。 [按情景看数据需求](#data-needs)
 
 **分组：**
@@ -334,6 +374,10 @@
 
 用于基因组间组装比较与共线性区块分析的全基因组比对和共线性工具，如 minimap2、AnchorWave 和 GENESPACE。
 
+![用 SyRI 绘制的共线性与重排图，比较山葡萄、T2T 级无核白（Thompson Seedless）基因组与圆叶葡萄 Noble 品种。](figures/verified_20261224/OA07_thompson_t2t2024_fig5_syri_synteny_rearrangements.jpg)
+
+*用 SyRI 绘制的共线性与重排图，比较山葡萄、T2T 级无核白（Thompson Seedless）基因组与圆叶葡萄 Noble 品种。* Wang X, Tu M, Wang Y et al. (2024). Telomere-to-telomere and gap-free genome assembly of a susceptible grapevine species (Thompson Seedless) to facilitate grape functional genomics. Horticulture Research 11, Figure 5. [doi:10.1093/hr/uhad260](https://doi.org/10.1093/hr/uhad260) (PMC10822838)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
 **需要**：两个或更多组装；若做基于基因的共线性（GENESPACE、JCVI），还要 gene-structure-annotation 里的基因模型。跨属做葡萄属与圆叶葡萄属共线性时，须把圆叶葡萄的 chr7 和 chr20 同时映射到葡萄属 chr7，不要按编号一对一配对。 [按情景看数据需求](#data-needs)
 
 **分组：**
@@ -373,6 +417,10 @@
 ## 7. 图谱层面的基因有无与基因家族拷贝数
 
 用于直系同源聚类、基因投射以及跨泛基因组追踪基因有无和家族拷贝数的工具，如 OrthoFinder、pangene 和 Liftoff。本节仅涉及图谱层面的基因有无与基因家族拷贝数，不包括基因结构注释。
+
+![北美葡萄超级泛基因组的基因层面泛基因组建模：随基因组增加各类基因的数量变化，以及每个基因组的基因类别组成。](figures/verified_20261224/OA03_cochetel2023_fig4_gene_pangenome_modelling.jpg)
+
+*北美葡萄超级泛基因组的基因层面泛基因组建模：随基因组增加各类基因的数量变化，以及每个基因组的基因类别组成。* Cochetel N, Minio A, Guarracino A et al. (2023). A super-pangenome of the North American wild grape species. Genome Biology 24, Fig. 4. [doi:10.1186/s13059-023-03133-2](https://doi.org/10.1186/s13059-023-03133-2) (PMC10729490)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
 
 **需要**：图谱或单倍型，加上来自 gene-structure-annotation 的基因模型或蛋白。本节不生产新的基因模型。 [按情景看数据需求](#data-needs)
 
@@ -427,6 +475,10 @@
 
 用于查询和拆解泛基因组图谱的处理工具包、压缩索引与格式规范，包括 odgi、GBZ / GBWT 和 GFA specification。
 
+![基于图的泛基因组构建：minigraph 与 Minigraph-Cactus 使用的 rGFA 格式和 GFA 格式的区别，以及从组装到图的步骤。](figures/verified_20261224/SC04_kaur2024_fig2_rgfa_vs_gfa_graph_formats.jpg)
+
+*基于图的泛基因组构建：minigraph 与 Minigraph-Cactus 使用的 rGFA 格式和 GFA 格式的区别，以及从组装到图的步骤。* Kaur H, Shannon LM, Samac DA (2024). A stepwise guide for pangenome development in crop plants: an alfalfa (Medicago sativa) case study. BMC Genomics 25, Fig. 2. [doi:10.1186/s12864-024-10931-w](https://doi.org/10.1186/s12864-024-10931-w) (PMC11526573)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
 **需要**：图谱本身（GFA / GBZ / GBWT）。除非做 IBD 等分析，不需要额外的群体数据。 [按情景看数据需求](#data-needs)
 
 **分组：**
@@ -462,6 +514,10 @@
 ## 9. 可视化
 
 用于查看图谱拓扑、单倍型、共线性与序列重复的浏览器和绘图工具，如 BandageNG、SequenceTubeMap 和 odgi viz / draw。
+
+![ODGI 对 90 个单倍型人类泛基因组中 MHC 与补体 C4 区域泛基因组图的可视化。数据来自人类。](figures/verified_20261224/TL03_guarracino2022_fig2_odgi_mhc_c4_visualization.jpg)
+
+*ODGI 对 90 个单倍型人类泛基因组中 MHC 与补体 C4 区域泛基因组图的可视化。数据来自人类。* Guarracino A, Heumos S, Nahnsen S et al. (2022). ODGI: understanding pangenome graphs. Bioinformatics 38, Fig. 2. [doi:10.1093/bioinformatics/btac308](https://doi.org/10.1093/bioinformatics/btac308) (PMC9237687)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
 
 **需要**：图谱和/或比对结果；可按需添加基因、变异或甲基化等轨道。 [按情景看数据需求](#data-needs)
 
@@ -531,6 +587,14 @@
 ## 10. 表达、QTL 与泛基因组 GWAS
 
 将泛基因组结构变异、图谱节点、k-mer、转录组和甲基化组与表型关联的方法及研究案例，包括 Grapepan v1.0 SV-GWAS、NodeGWAS 和 rpvg / spliced pangenome graphs。
+
+![在 277 个葡萄品种的 GWAS 群体中，用泛基因组图分型得到的约 120 万个标记做主成分分析。](figures/verified_20261224/OA06_pierre2026_fig5_pca_277_cultivars_graph_markers.png)
+
+*在 277 个葡萄品种的 GWAS 群体中，用泛基因组图分型得到的约 120 万个标记做主成分分析。* Pierre P, Bacilieri R, This P et al. (2026). Pangenomic analyses in the cultivated grapevine confirm high genomic collinearity and extensive dispensable gene content likely involved in adaptation. G3: Genes, Genomes, Genetics 16, Fig. 5. [doi:10.1093/g3journal/jkag168](https://doi.org/10.1093/g3journal/jkag168) (PMC13535373)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；由 WebP 转为 PNG，内容未改动。
+
+![图泛基因组研究的整体布局：图的草图、缺失遗传力的来源（不完全连锁不平衡、等位基因与位点异质性），以及育种应用（基因组选择、分子标记辅助选择、基因编辑）。数据来自番茄图泛基因组。](figures/verified_20261224/SC06_zhou2022_edfig1_graph_pangenome_breeding_layout.png)
+
+*图泛基因组研究的整体布局：图的草图、缺失遗传力的来源（不完全连锁不平衡、等位基因与位点异质性），以及育种应用（基因组选择、分子标记辅助选择、基因编辑）。数据来自番茄图泛基因组。* Zhou Y, Zhang Z, Bao Z et al. (2022). Graph pangenome captures missing heritability and empowers tomato breeding. Nature 606, Extended Data Fig. 1. [doi:10.1038/s41586-022-04808-9](https://doi.org/10.1038/s41586-022-04808-9) (PMC9200638)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；从已发表原图裁出，其余内容未改动。
 
 **需要**：GWAS 用已核对身份的图基因型加表型（每个克隆保留一份代表）；eQTL 再加同一基因型的 RNA-seq；甲基化层再加天然 5mC（ONT 需保留 pod5/fast5 或 MM/ML 标签，HiFi 需保留 kinetics）或亚硫酸氢盐读长。 [按情景看数据需求](#data-needs)
 
@@ -666,6 +730,30 @@
 
 已发表的葡萄属（*Vitis*）与圆叶葡萄属（*Muscadinia*）泛基因组数据集、参考基因组组装、综述与公开数据库，包括 Grapepan v1.0、Vitis super-pangenome 和 PN_T2T reference。
 
+![碗中采收的圆叶葡萄（Vitis rotundifolia，scuppernong 类型）果实。圆叶葡萄属于圆叶葡萄亚属（Muscadinia），常用于葡萄属内的比较。](figures/verified_20261224/PH02_vitis_rotundifolia_scuppernongs.jpg)
+
+*碗中采收的圆叶葡萄（Vitis rotundifolia，scuppernong 类型）果实。圆叶葡萄属于圆叶葡萄亚属（Muscadinia），常用于葡萄属内的比较。* 摄影：Duckqueen1，2025 年。[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scuppernongs_-_Vitis_rotundifolia.jpg)。许可：[CC0](https://creativecommons.org/publicdomain/zero/1.0/)；原样转载，未改动。
+
+![北美野生葡萄河岸葡萄（Vitis riparia）开花的枝条，它是北美超级泛基因组所用的九个物种之一。](figures/verified_20261224/PH03_vitis_riparia_flowers_usda.jpg)
+
+*北美野生葡萄河岸葡萄（Vitis riparia）开花的枝条，它是北美超级泛基因组所用的九个物种之一。* 摄影：Bill Summers，美国农业部土壤保持局，1991 年。[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vitis_riparia_(USDA).jpg)。许可：[Public domain](https://creativecommons.org/publicdomain/mark/1.0/)；原样转载，未改动。
+
+![东亚野生种山葡萄（Vitis amurensis）成熟的深蓝色果穗与叶片。](figures/verified_20261224/PH06_vitis_amurensis_ripe_grapes.jpg)
+
+*东亚野生种山葡萄（Vitis amurensis）成熟的深蓝色果穗与叶片。* 摄影：Steffen Bauer SaatPilot。[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vitis_amurensis_%28Amur_grape%29%2C_ripe_dark_blue_grapes_%28SaatPilot%29.jpg)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
+![德国 Ketscher Rheininsel 自然保护区内一株稀有的野生葡萄（Vitis vinifera subsp. sylvestris）老藤。](figures/verified_20261224/PH07_vitis_sylvestris_wild_grape.png)
+
+*德国 Ketscher Rheininsel 自然保护区内一株稀有的野生葡萄（Vitis vinifera subsp. sylvestris）老藤。* 摄影：AnRo0002，2014 年。[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20140606Vitis_vinifera_subsp._sylvestris05.jpg)。许可：[CC0](https://creativecommons.org/publicdomain/zero/1.0/)；由原始 MPO 文件转为 PNG（取第一幅图像），内容未改动。
+
+![用于构建超级泛基因组图的九个北美野生葡萄物种的叶片与花，附样本系统发育树。](figures/verified_20261224/OA01_cochetel2023_fig1_nine_north_american_vitis_leaves_flowers.jpg)
+
+*用于构建超级泛基因组图的九个北美野生葡萄物种的叶片与花，附样本系统发育树。* Cochetel N, Minio A, Guarracino A et al. (2023). A super-pangenome of the North American wild grape species. Genome Biology 24, Fig. 1. [doi:10.1186/s13059-023-03133-2](https://doi.org/10.1186/s13059-023-03133-2) (PMC10729490)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
+![从基因组到超级泛基因组：驯化与育种使遗传多样性变窄，野生近缘种保留了超级泛基因组可以找回的多样性；附图为已发表植物泛基因组的时间线。](figures/verified_20261224/SC02_he2025_fig1_genome_to_super_pangenome.jpg)
+
+*从基因组到超级泛基因组：驯化与育种使遗传多样性变窄，野生近缘种保留了超级泛基因组可以找回的多样性；附图为已发表植物泛基因组的时间线。* He W, Li X, Qian Q et al. (2025). The developments and prospects of plant super-pangenomes: demands, approaches, and applications. Plant Communications 6, Figure 1. [doi:10.1016/j.xplc.2024.101230](https://doi.org/10.1016/j.xplc.2024.101230) (PMC11897476)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
+
 **需要**：无新数据方案——直接复用本节列出的已发表葡萄属 / 圆叶葡萄属组装、图谱和面板。VIVC 仅用于名称和系谱，样本身份须从基因型确认。将圆叶葡萄的 chr7 和 chr20 同时映射到葡萄属 chr7。 [按情景看数据需求](#data-needs)
 
 **分组：**
@@ -734,6 +822,10 @@
 ## 13. 工作流与流程
 
 端到端的泛基因组构建工作流与多样本分析流程，如 nf-core/pangenome、Pan1c 和 Minigraph-Cactus 的 cactus-pangenome 工作流。
+
+![nf-core/pangenome 工作流：从输入序列、PGGB 建图，到社区检测、变异检出和下游分析。](figures/verified_20261224/TL05_heumos2024_fig1_nfcore_pangenome_workflow.jpg)
+
+*nf-core/pangenome 工作流：从输入序列、PGGB 建图，到社区检测、变异检出和下游分析。* Heumos S, Heuer ML, Hanssen F et al. (2024). Cluster-efficient pangenome graph construction with nf-core/pangenome. Bioinformatics 40, Figure 1. [doi:10.1093/bioinformatics/btae609](https://doi.org/10.1093/bioinformatics/btae609) (PMC11568064)。许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；原样转载，未改动。
 
 **需要**：与图谱构建相同的输入；若流程包含变异检出，再加群体读长（见第 2 和 5 节）。 [按情景看数据需求](#data-needs)
 
