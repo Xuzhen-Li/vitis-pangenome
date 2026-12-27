@@ -6,6 +6,10 @@
 
 This repository is a knowledge base on plant pangenomes: pangenome graphs, presence/absence variation (PAV), structural variants (SV), copy number and genotyping on graphs. It explains the ideas, lists the tools for each analysis step with their papers, and gives one reference route. Grapevine (*Vitis*) is the worked example throughout. The scripts in [`pipeline/`](pipeline/00_overview.md) are short reference code for the steps, not a maintained software package.
 
+![Ripe Pinot Noir grape clusters on the vine at the Main Ridge Estate vineyard, Mornington Peninsula, Victoria, Australia. Pinot Noir (PN40024) is the reference cultivar used throughout grapevine genomics.](figures/verified_20261224/PH01_pinot_noir_grapes_csiro.png)
+
+*Ripe Pinot Noir grape clusters on the vine at the Main Ridge Estate vineyard, Mornington Peninsula, Victoria, Australia. Pinot Noir (PN40024) is the reference cultivar used throughout grapevine genomics.* Photo: CSIRO. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_1981_Pinot_Noir_grapes_at_the_Main_Ridge_Estate.jpg). Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); converted from the original MPO file to PNG (first image), content unchanged.
+
 | I want to | Go to |
 |---|---|
 | learn the main ideas | [Knowledge map: concepts](docs/KNOWLEDGE_MAP.md#concepts) |
@@ -67,6 +71,10 @@ How the sections line up with the scripts in this repo: build the graph (01–05
 
 Tools for de novo haplotype-resolved assembly, purging duplicates, and scaffolding prior to graph building, such as hifiasm, Verkko, and purge_dups.
 
+![Genome assembly statistics and collinearity estimates across 15 cultivated grapevine varieties and the PN40024 reference.](figures/verified_20261224/OA04_pierre2026_fig1_assembly_continuity_15_cultivars.png)
+
+*Genome assembly statistics and collinearity estimates across 15 cultivated grapevine varieties and the PN40024 reference.* Pierre P, Bacilieri R, This P et al. (2026). Pangenomic analyses in the cultivated grapevine confirm high genomic collinearity and extensive dispensable gene content likely involved in adaptation. G3: Genes, Genomes, Genetics 16, Fig. 1. [doi:10.1093/g3journal/jkag168](https://doi.org/10.1093/g3journal/jkag168) (PMC13535373). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); converted from WebP to PNG, content unchanged.
+
 **Needs:** long reads for haplotype assemblies (HiFi and/or ONT); add Hi-C or genetic/optical maps only if contigs must be ordered into chromosomes. [Data needs by scenario](#data-needs)
 
 **Clusters:**
@@ -103,6 +111,18 @@ Tools for de novo haplotype-resolved assembly, purging duplicates, and scaffoldi
 ## 2. Graph construction
 
 Methods and naming specifications for building and partitioning pangenome variation graphs and compacted de Bruijn graphs, including PGGB, Minigraph-Cactus, and PanSN-spec.
+
+![Three pipelines for building a plant super-pangenome: map-to-pan, whole-genome alignment and graph-based strategies.](figures/verified_20261224/SC03_he2025_fig2_super_pangenome_pipelines.jpg)
+
+*Three pipelines for building a plant super-pangenome: map-to-pan, whole-genome alignment and graph-based strategies.* He W, Li X, Qian Q et al. (2025). The developments and prospects of plant super-pangenomes: demands, approaches, and applications. Plant Communications 6, Figure 2. [doi:10.1016/j.xplc.2024.101230](https://doi.org/10.1016/j.xplc.2024.101230) (PMC11897476). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
+![Minigraph algorithms: mapping a sequence to the graph by minimizer seeding and graph chaining, and incremental graph construction by mapping each assembly and adding missing sequence.](figures/verified_20261224/TL01_li2020_fig2_minigraph_mapping_construction.jpg)
+
+*Minigraph algorithms: mapping a sequence to the graph by minimizer seeding and graph chaining, and incremental graph construction by mapping each assembly and adding missing sequence.* Li H, Feng X, Chu C (2020). The design and construction of reference pangenome graphs with minigraph. Genome Biology 21, Fig. 2. [doi:10.1186/s13059-020-02168-z](https://doi.org/10.1186/s13059-020-02168-z) (PMC7568353). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
+![The HLA-E locus drawn by five graph construction methods over human pangenomes of increasing size; the choice of builder changes how the same locus is represented. Human data.](figures/verified_20261224/TL04_andreace2023_fig2_hla_e_five_graph_methods.jpg)
+
+*The HLA-E locus drawn by five graph construction methods over human pangenomes of increasing size; the choice of builder changes how the same locus is represented. Human data.* Andreace F, Lechat P, Dufresne Y et al. (2023). Comparing methods for constructing and representing human pangenome graphs. Genome Biology 24, Fig. 2. [doi:10.1186/s13059-023-03098-2](https://doi.org/10.1186/s13059-023-03098-2) (PMC10691155). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
 
 **Needs:** chromosome-named haplotype FASTAs (PanSN). Population reads are not required to build the graph. For already-phased haplotypes, check false duplication (BUSCO Duplicated, Merqury) and run purge_dups only if haplotigs remain. [Data needs by scenario](#data-needs)
 
@@ -151,6 +171,14 @@ Methods and naming specifications for building and partitioning pangenome variat
 ## 3. Assembly and graph QC before genotyping
 
 Evaluation tools and benchmarks for checking assembly completeness, base accuracy, and graph topology before downstream genotyping, such as Merqury, Inspector, and Truvari.
+
+![Graph sensitivity assessment using phased hybrids and their parental North American Vitis species.](figures/verified_20261224/OA02_cochetel2023_fig3_graph_sensitivity_triploid_hybrids.jpg)
+
+*Graph sensitivity assessment using phased hybrids and their parental North American Vitis species.* Cochetel N, Minio A, Guarracino A et al. (2023). A super-pangenome of the North American wild grape species. Genome Biology 24, Fig. 3. [doi:10.1186/s13059-023-03133-2](https://doi.org/10.1186/s13059-023-03133-2) (PMC10729490). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
+![PG-SCUnK scores for public pangenome graphs of cattle, human, finch and grapevine, shown as a ternary plot of shared, single-copy and missing k-mers.](figures/verified_20261224/TL06_cumer2025_fig2_pgscunk_ternary_grapevine.jpg)
+
+*PG-SCUnK scores for public pangenome graphs of cattle, human, finch and grapevine, shown as a ternary plot of shared, single-copy and missing k-mers.* Cumer T, Milia S, Leonard AS et al. (2025). PG-SCUnK: measuring pangenome graph representativeness using single-copy and universal K-mers. BMC Bioinformatics 27, Fig. 2. [doi:10.1186/s12859-025-06355-2](https://doi.org/10.1186/s12859-025-06355-2) (PMC12859900). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
 
 **Needs:** the assemblies or graph, plus the assembly reads when checking k-mers or base accuracy. [Data needs by scenario](#data-needs)
 
@@ -206,6 +234,14 @@ Evaluation tools and benchmarks for checking assembly completeness, base accurac
 ## 4. Variant discovery: sequence PAV, structural variants and TE insertions
 
 Callers and graph-decomposition methods for detecting presence-absence variation, structural variants, and TE insertion polymorphisms, such as panacus, vg deconstruct, and GraffiTE. TE library construction is not in this repository (it is in `TE-Lib`).
+
+![Diversity, distribution and composition of panTE families across 15 cultivated grapevine varieties.](figures/verified_20261224/OA05_pierre2026_fig3_pante_families_15_cultivars.png)
+
+*Diversity, distribution and composition of panTE families across 15 cultivated grapevine varieties.* Pierre P, Bacilieri R, This P et al. (2026). Pangenomic analyses in the cultivated grapevine confirm high genomic collinearity and extensive dispensable gene content likely involved in adaptation. G3: Genes, Genomes, Genetics 16, Fig. 3. [doi:10.1093/g3journal/jkag168](https://doi.org/10.1093/g3journal/jkag168) (PMC13535373). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); converted from WebP to PNG, content unchanged.
+
+![Signatures of deletions, insertions, inversions and tandem duplications in read-count, read-pair, split-read and de novo assembly detection methods.](figures/verified_20261224/SC05_tattini2015_sv_signatures_detection_methods.png)
+
+*Signatures of deletions, insertions, inversions and tandem duplications in read-count, read-pair, split-read and de novo assembly detection methods.* Lorenzo Tattini, Romina D'Aurizio and Alberto Magi, from Tattini et al. 2015, Frontiers in Bioengineering and Biotechnology, [doi:10.3389/fbioe.2015.00092](https://doi.org/10.3389/fbioe.2015.00092). [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Signatures_of_SVs_in_various_detection_methods.jpg). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); converted from JPG to PNG, content unchanged.
 
 **Needs:** the graph or assemblies for sequence PAV and SVs; a curated TE library from TE-Lib for TE-insertion polymorphism. [Data needs by scenario](#data-needs)
 
@@ -278,6 +314,10 @@ Structural variants and TE insertions found from the graph, from assemblies, or 
 
 Short- and long-read graph aligners and cohort genotypers, including vg Giraffe, vg call, PanGenie, and GraphAligner. Note that Giraffe + vg call and PanGenie only genotype sites already in the graph; they do not add new alleles.
 
+![Structural variant genotyping in vg: read coverage over the paths of a snarl is used to call genotypes, shown for a heterozygous insertion and a homozygous deletion, with simulation results.](figures/verified_20261224/TL02_hickey2020_fig1_vg_snarl_sv_genotyping.jpg)
+
+*Structural variant genotyping in vg: read coverage over the paths of a snarl is used to call genotypes, shown for a heterozygous insertion and a homozygous deletion, with simulation results.* Hickey G, Heller D, Monlong J et al. (2020). Genotyping structural variants in pangenome graphs using the vg toolkit. Genome Biology 21, Fig. 1. [doi:10.1186/s13059-020-1941-7](https://doi.org/10.1186/s13059-020-1941-7) (PMC7017486). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
 **Needs:** the graph plus cohort reads. Giraffe + vg call only genotype sites already in the graph (`vg augment` can discover new variants, but is not this repo's default). PanGenie uses short-read k-mers and needs a phased, bubble-decomposed VCF (e.g. Minigraph-Cactus + vcfbub), not a PGGB GFA; long reads go via GraphAligner or minigraph. [Data needs by scenario](#data-needs)
 
 **Clusters:**
@@ -334,6 +374,10 @@ Short- and long-read graph aligners and cohort genotypers, including vg Giraffe,
 
 Whole-genome aligners and synteny tools for comparing assemblies and collinear blocks across genomes, such as minimap2, AnchorWave, and GENESPACE.
 
+![SyRI synteny and rearrangement plots comparing Vitis amurensis, the T2T Thompson Seedless genome and Muscadinia rotundifolia cv. Noble.](figures/verified_20261224/OA07_thompson_t2t2024_fig5_syri_synteny_rearrangements.jpg)
+
+*SyRI synteny and rearrangement plots comparing Vitis amurensis, the T2T Thompson Seedless genome and Muscadinia rotundifolia cv. Noble.* Wang X, Tu M, Wang Y et al. (2024). Telomere-to-telomere and gap-free genome assembly of a susceptible grapevine species (Thompson Seedless) to facilitate grape functional genomics. Horticulture Research 11, Figure 5. [doi:10.1093/hr/uhad260](https://doi.org/10.1093/hr/uhad260) (PMC10822838). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
 **Needs:** two or more assemblies; gene models from gene-structure-annotation if using gene-based synteny (GENESPACE, JCVI). In cross-genus *Vitis*–*Muscadinia* synteny, map both *Muscadinia* chr7 and chr20 to *Vitis* chr7, not one-to-one by number. [Data needs by scenario](#data-needs)
 
 **Clusters:**
@@ -373,6 +417,10 @@ Whole-genome aligners and synteny tools for comparing assemblies and collinear b
 ## 7. Graph-aware gene presence and family copy-number
 
 Tools for orthology clustering, gene projection, and tracking gene presence and family copy-number across pangenomes, such as OrthoFinder, pangene, and Liftoff. This section covers graph-aware gene presence and family copy-number only, not gene-model annotation.
+
+![Gene-based pangenome modelling in the North American Vitis super-pangenome: gene counts per class as genomes are added, and gene class composition of each genome.](figures/verified_20261224/OA03_cochetel2023_fig4_gene_pangenome_modelling.jpg)
+
+*Gene-based pangenome modelling in the North American Vitis super-pangenome: gene counts per class as genomes are added, and gene class composition of each genome.* Cochetel N, Minio A, Guarracino A et al. (2023). A super-pangenome of the North American wild grape species. Genome Biology 24, Fig. 4. [doi:10.1186/s13059-023-03133-2](https://doi.org/10.1186/s13059-023-03133-2) (PMC10729490). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
 
 **Needs:** the graph or haplotypes plus gene models or proteins from gene-structure-annotation. This section does not build new gene models. [Data needs by scenario](#data-needs)
 
@@ -427,6 +475,10 @@ Tools for orthology clustering, gene projection, and tracking gene presence and 
 
 Graph manipulation toolkits, compressed indexes, and format specifications for querying and decomposing pangenome graphs, including odgi, GBZ / GBWT, and the GFA specification.
 
+![Graph-based pangenome development: the rGFA format used by minigraph and Minigraph-Cactus compared with GFA, and the steps from assemblies to a graph.](figures/verified_20261224/SC04_kaur2024_fig2_rgfa_vs_gfa_graph_formats.jpg)
+
+*Graph-based pangenome development: the rGFA format used by minigraph and Minigraph-Cactus compared with GFA, and the steps from assemblies to a graph.* Kaur H, Shannon LM, Samac DA (2024). A stepwise guide for pangenome development in crop plants: an alfalfa (Medicago sativa) case study. BMC Genomics 25, Fig. 2. [doi:10.1186/s12864-024-10931-w](https://doi.org/10.1186/s12864-024-10931-w) (PMC11526573). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
 **Needs:** the graph itself (GFA / GBZ / GBWT). No extra cohort data unless running IBD or similar analyses. [Data needs by scenario](#data-needs)
 
 **Clusters:**
@@ -462,6 +514,10 @@ Graph manipulation toolkits, compressed indexes, and format specifications for q
 ## 9. Visualization
 
 Browsers and plotting utilities for inspecting graph topology, haplotypes, synteny, and sequence repeats, such as BandageNG, SequenceTubeMap, and odgi viz / draw.
+
+![ODGI visualizations of the MHC and complement component 4 (C4) pangenome graphs from a 90-haplotype human pangenome. Human data.](figures/verified_20261224/TL03_guarracino2022_fig2_odgi_mhc_c4_visualization.jpg)
+
+*ODGI visualizations of the MHC and complement component 4 (C4) pangenome graphs from a 90-haplotype human pangenome. Human data.* Guarracino A, Heumos S, Nahnsen S et al. (2022). ODGI: understanding pangenome graphs. Bioinformatics 38, Fig. 2. [doi:10.1093/bioinformatics/btac308](https://doi.org/10.1093/bioinformatics/btac308) (PMC9237687). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
 
 **Needs:** the graph and/or alignments; optional tracks such as genes, variants, or methylation. [Data needs by scenario](#data-needs)
 
@@ -531,6 +587,14 @@ Browsers and plotting utilities for inspecting graph topology, haplotypes, synte
 ## 10. Expression, QTL and pangenome-GWAS
 
 Methods and case studies linking pangenome structural variants, graph nodes, k-mers, transcriptomes, and methylomes to phenotypes, including Grapepan v1.0 SV-GWAS, NodeGWAS, and rpvg / spliced pangenome graphs.
+
+![Principal component analysis of about 1.2 million markers genotyped from the pangenome graph in a GWAS panel of 277 grapevine varieties.](figures/verified_20261224/OA06_pierre2026_fig5_pca_277_cultivars_graph_markers.png)
+
+*Principal component analysis of about 1.2 million markers genotyped from the pangenome graph in a GWAS panel of 277 grapevine varieties.* Pierre P, Bacilieri R, This P et al. (2026). Pangenomic analyses in the cultivated grapevine confirm high genomic collinearity and extensive dispensable gene content likely involved in adaptation. G3: Genes, Genomes, Genetics 16, Fig. 5. [doi:10.1093/g3journal/jkag168](https://doi.org/10.1093/g3journal/jkag168) (PMC13535373). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); converted from WebP to PNG, content unchanged.
+
+![Layout of a graph pangenome study: the graph sketch, sources of missing heritability (incomplete LD, allelic and locus heterogeneity) and applications in breeding (GS, MAS, gene editing). Tomato graph pangenome.](figures/verified_20261224/SC06_zhou2022_edfig1_graph_pangenome_breeding_layout.png)
+
+*Layout of a graph pangenome study: the graph sketch, sources of missing heritability (incomplete LD, allelic and locus heterogeneity) and applications in breeding (GS, MAS, gene editing). Tomato graph pangenome.* Zhou Y, Zhang Z, Bao Z et al. (2022). Graph pangenome captures missing heritability and empowers tomato breeding. Nature 606, Extended Data Fig. 1. [doi:10.1038/s41586-022-04808-9](https://doi.org/10.1038/s41586-022-04808-9) (PMC9200638). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped from the published figure, content otherwise unchanged.
 
 **Needs:** identity-checked graph genotypes plus phenotypes for GWAS (one representative per clone); plus RNA-seq from the same genotype for eQTL; plus native 5mC (ONT: pod5/fast5 or MM/ML tags; HiFi: kinetics) or bisulfite reads for methylation layers. [Data needs by scenario](#data-needs)
 
@@ -666,6 +730,30 @@ Genealogy (ARG / tree-sequence) inference, such as SINGER and tsinfer; introgres
 
 Published *Vitis* and *Muscadinia* pangenome datasets, reference assemblies, reviews, and community databases, including Grapepan v1.0, Vitis super-pangenome, and PN_T2T reference.
 
+![Harvested fruit of the muscadine grape (Vitis rotundifolia, scuppernong type) in bowls. Muscadine belongs to the subgenus Muscadinia and is used in comparisons across Vitis.](figures/verified_20261224/PH02_vitis_rotundifolia_scuppernongs.jpg)
+
+*Harvested fruit of the muscadine grape (Vitis rotundifolia, scuppernong type) in bowls. Muscadine belongs to the subgenus Muscadinia and is used in comparisons across Vitis.* Photo: Duckqueen1, 2025. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scuppernongs_-_Vitis_rotundifolia.jpg). Licence: [CC0](https://creativecommons.org/publicdomain/zero/1.0/); reproduced unchanged.
+
+![Flowering shoots of the North American wild grape Vitis riparia, one of the nine species in the North American super-pangenome.](figures/verified_20261224/PH03_vitis_riparia_flowers_usda.jpg)
+
+*Flowering shoots of the North American wild grape Vitis riparia, one of the nine species in the North American super-pangenome.* Photo: Bill Summers, USDA SCS, 1991. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vitis_riparia_(USDA).jpg). Licence: [Public domain](https://creativecommons.org/publicdomain/mark/1.0/); reproduced unchanged.
+
+![Ripe dark blue fruit clusters and leaves of the Amur grape (Vitis amurensis), an East Asian wild species.](figures/verified_20261224/PH06_vitis_amurensis_ripe_grapes.jpg)
+
+*Ripe dark blue fruit clusters and leaves of the Amur grape (Vitis amurensis), an East Asian wild species.* Photo: Steffen Bauer SaatPilot. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vitis_amurensis_%28Amur_grape%29%2C_ripe_dark_blue_grapes_%28SaatPilot%29.jpg). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
+![An old vine of the rare wild grape Vitis vinifera subsp. sylvestris in the Ketscher Rheininsel nature reserve, Germany.](figures/verified_20261224/PH07_vitis_sylvestris_wild_grape.png)
+
+*An old vine of the rare wild grape Vitis vinifera subsp. sylvestris in the Ketscher Rheininsel nature reserve, Germany.* Photo: AnRo0002, 2014. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20140606Vitis_vinifera_subsp._sylvestris05.jpg). Licence: [CC0](https://creativecommons.org/publicdomain/zero/1.0/); converted from the original MPO file to PNG (first image), content unchanged.
+
+![Leaves and flowers of nine wild North American Vitis species used to build a super-pangenome graph, with a phylogeny of the samples.](figures/verified_20261224/OA01_cochetel2023_fig1_nine_north_american_vitis_leaves_flowers.jpg)
+
+*Leaves and flowers of nine wild North American Vitis species used to build a super-pangenome graph, with a phylogeny of the samples.* Cochetel N, Minio A, Guarracino A et al. (2023). A super-pangenome of the North American wild grape species. Genome Biology 24, Fig. 1. [doi:10.1186/s13059-023-03133-2](https://doi.org/10.1186/s13059-023-03133-2) (PMC10729490). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
+![From genome to super-pangenome: domestication and breeding narrow genetic diversity, while wild relatives keep diversity that a super-pangenome can recover; with a timeline of published plant pangenomes.](figures/verified_20261224/SC02_he2025_fig1_genome_to_super_pangenome.jpg)
+
+*From genome to super-pangenome: domestication and breeding narrow genetic diversity, while wild relatives keep diversity that a super-pangenome can recover; with a timeline of published plant pangenomes.* He W, Li X, Qian Q et al. (2025). The developments and prospects of plant super-pangenomes: demands, approaches, and applications. Plant Communications 6, Figure 1. [doi:10.1016/j.xplc.2024.101230](https://doi.org/10.1016/j.xplc.2024.101230) (PMC11897476). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
+
 **Needs:** no new data recipe — reuse the published *Vitis* / *Muscadinia* assemblies, graphs, and panels listed here. VIVC is for names and pedigrees only; confirm sample identity from genotypes. Map both *Muscadinia* chr7 and chr20 to *Vitis* chr7. [Data needs by scenario](#data-needs)
 
 **Clusters:**
@@ -734,6 +822,10 @@ Published *Vitis* and *Muscadinia* pangenome datasets, reference assemblies, rev
 ## 13. Workflows and pipelines
 
 End-to-end pangenome construction pipelines and multi-sample production workflows, such as nf-core/pangenome, Pan1c, and the cactus-pangenome workflow of Minigraph-Cactus.
+
+![The nf-core/pangenome workflow: from input sequences through PGGB graph construction to community detection, variant calling and downstream analyses.](figures/verified_20261224/TL05_heumos2024_fig1_nfcore_pangenome_workflow.jpg)
+
+*The nf-core/pangenome workflow: from input sequences through PGGB graph construction to community detection, variant calling and downstream analyses.* Heumos S, Heuer ML, Hanssen F et al. (2024). Cluster-efficient pangenome graph construction with nf-core/pangenome. Bioinformatics 40, Figure 1. [doi:10.1093/bioinformatics/btae609](https://doi.org/10.1093/bioinformatics/btae609) (PMC11568064). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reproduced unchanged.
 
 **Needs:** the same inputs as graph construction and, if the workflow includes variant calling, cohort reads (see sections 2 and 5). [Data needs by scenario](#data-needs)
 
